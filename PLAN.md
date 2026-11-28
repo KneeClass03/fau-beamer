@@ -57,6 +57,10 @@ Source-of-truth mapping (LaTeX → Typst):
   `TitleFont`: white, black for Phil.
 - Element colors as theme keys (not hard-coded): block title bg = base-dark,
   block body bg = base-color-d, structure/ToC fg = base-color, headline bg = white.
+  Implemented as `colors.typ` (`institutes`, `palette(institute)`, `element-colors(p)`);
+  values verified against `fau-colors.sty` via `typst query` (e.g. FAU base =
+  rgb(0,47,108), base-a = 62.5% mix = rgb(96,125,163), RW separation = rw-dark-red,
+  Phil title-font = black).
 
 ## Step 3 — Port geometry and dimensions (`beamerthemefau.sty`, `beamerouterthemefau.sty`)
 
