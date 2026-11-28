@@ -37,7 +37,9 @@ Source-of-truth mapping (LaTeX → Typst):
 
 - Create `typst/` with `typst.toml`, `fau/lib.typ` exporting `fau-theme`, and a
   minimal `typst/main.typ`.
-- Verify `typst --version` ≥ 0.12 in the dev sandbox and CI image.
+- Verify `typst --version` ≥ 0.12 in the dev sandbox and CI image. Verified in the
+  sandbox: Typst 0.13.1 (official musl binary) compiles a minimal touying deck with
+  `@preview/touying:0.6.3` (package download from the Typst Universe works).
 - Smoke test: a minimal touying deck (`#show: simple-theme.with(...)`) compiles to PDF.
 - Add `.github/workflows/typst.yml` that compiles `typst/main.typ` plus one deck
   per institute on every push/PR.
