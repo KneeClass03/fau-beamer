@@ -63,6 +63,12 @@ Results of executing `PLAN.md`, one section per milestone.
   the PDFs: 16:9 = 338.7×190.5mm, 4:3 = 254×190.5mm, `scale: 1.2` = 406.4×228.6mm;
   PNG renders inspected (title bar, separation lines, footline `n / total`, RW
   red furniture, palette swatches all correct).
+- **Bug fix** (commit `4286b3b`): frametitle was clipped at the slide top (~2% of
+  glyph height) and the separation line sat too high. Root cause and fix recorded
+  in NOTES.md (non-breakable full-height header/footer blocks + `header-ascent:
+  0pt` + touying's `zero-margin-header` cell). Re-verified by pixel-scanning
+  renders of all examples: title fully visible at ~23–33mm, thick line at
+  36–38mm, nothing clipped at y=0; all decks still compile.
 
 ## M3 — Step 5 (slide variants): pending
 

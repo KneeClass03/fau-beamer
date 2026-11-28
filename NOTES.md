@@ -62,6 +62,28 @@ recorded here instead.
   the sandbox (maintainer machine or CI) in Step 7. Until then the theme reserves
   the logo boxes empty (`logo-box` with `path: none`).
 
+## Header/footer placement in touying 0.6.3 (bug fix after M2)
+
+- Symptom: the frametitle was clipped at the top edge of the slide (~2% of the
+  glyph height invisible) and the separation line sat at ~25mm instead of the
+  bottom of the 38mm title band.
+- Root cause (verified by pixel-scanning rendered PNGs and standalone repros):
+  in the page-header frame, a *breakable* block with `height:` shrinks to its
+  content instead of filling the margin. Touying's `zero-margin-header: true`
+  wraps the header in `pad(x: -margin, block(width: 100%, height: 100%,
+  breakable: false, ...))`, so the theme's own header/footer blocks must also be
+  `breakable: false` with `height: 100%`, and `header-ascent: 0pt` /
+  `footer-descent: 0pt` must be set via `config-page(...)` (forwarded to
+  `set page`).
+- Fix in `theme.typ`: header/footer are fixed-height non-breakable blocks;
+  the thick separation line is `place(bottom, ...)`-pinned to the bottom of the
+  38mm header band; the frametitle is bottom-aligned with `title-skip` (5mm)
+  above the line; the footer (thin line + text) fills the 9mm bottom margin.
+  Verified by scanning renders: nothing at y=0, title at ~23–33mm, line at
+  36–38mm, body from 38mm, footer line at ~182mm on the 190.5mm page.
+- Note: `grid` has no `width`/`height` parameters in Typst 0.13 — size grids via a
+  wrapping `block(width: 100%, height: 100%)` or use `place`.
+
 ## Compiling decks and examples (added with `typst/examples/`)
 
 - Typst confines file access to the project root (the input file's directory by
