@@ -60,63 +60,60 @@
   })
 }
 
-#let normal-header(self) = {
+#let header-body(self, middle) = {
   let d = self.store.dims
   let p = self.store.palette
-  block(width: 100%, height: d.header + d.title, inset: 0pt, outset: 0pt, fill: white, {
+  block(width: 100%, height: 100%, inset: 0pt, outset: 0pt, breakable: false, {
+    place(
+      bottom,
+      dx: d.sidebar-left,
+      block(width: 100% - d.sidebar-left - d.right-margin, height: d.line-thick, fill: p.separation-line),
+    )
+    pad(left: d.sidebar-left, right: d.right-margin, middle)
+  })
+}
+
+#let normal-header(self) = {
+  let d = self.store.dims
+  header-body(self, {
     block(width: 100%, height: d.header)
-    block(width: 100%, height: d.title - d.line-thick, inset: 0pt, {
-      grid(
-        columns: (1fr, auto),
-        column-gutter: d.title-skip,
-        block(
-          width: 100%,
-          height: 100%,
-          inset: (bottom: d.title-skip),
-          align(left + bottom, text(size: 1.7em, weight: "bold", slide-title(self))),
-        ),
-        block(
-          height: 100%,
-          inset: (bottom: d.title-skip),
-          align(right + bottom, logos-row(self)),
-        ),
-      )
-    })
-    block(width: 100%, height: d.line-thick, fill: p.separation-line)
+    grid(
+      columns: (1fr, auto),
+      column-gutter: d.title-skip,
+      inset: 0pt,
+      block(
+        inset: (top: d.title-title-skip, bottom: d.title-skip),
+        align(left + bottom, text(size: 1.7em, weight: "bold", slide-title(self))),
+      ),
+      block(
+        inset: (top: d.title-title-skip, bottom: d.title-skip),
+        align(right + bottom, logos-row(self)),
+      ),
+    )
   })
 }
 
 #let title-header(self) = {
   let d = self.store.dims
   let p = self.store.palette
-  block(
-    width: 100%,
-    height: d.header-title + d.title + d.title-line,
-    inset: 0pt,
-    outset: 0pt,
-    fill: p.base-color,
-    {
+  block(width: 100%, height: 100%, inset: 0pt, outset: 0pt, breakable: false, fill: p.base-color, {
+    header-body(self, {
       block(width: 100%, height: d.header-title)
-      block(width: 100%, height: d.title + d.title-line - d.line-thick, inset: 0pt, {
-        grid(
-          columns: (1fr, auto),
-          column-gutter: d.title-skip,
-          block(
-            width: 100%,
-            height: 100%,
-            inset: (bottom: d.title-title-skip),
-            align(left + bottom, logo-box(self.store.wordmark-left, d.wordmark-left.w, d.wordmark-left.h)),
-          ),
-          block(
-            height: 100%,
-            inset: (bottom: d.title-title-skip),
-            align(right + bottom, logos-row(self)),
-          ),
-        )
-      })
-      block(width: 100%, height: d.line-thick, fill: p.separation-line)
-    },
-  )
+      grid(
+        columns: (1fr, auto),
+        column-gutter: d.title-skip,
+        inset: 0pt,
+        block(
+          inset: (top: d.title-title-skip),
+          align(left + top, logo-box(self.store.wordmark-left, d.wordmark-left.w, d.wordmark-left.h)),
+        ),
+        block(
+          inset: (top: d.title-title-skip),
+          align(right + top, logos-row(self)),
+        ),
+      )
+    })
+  })
 }
 
 #let header(self) = {
@@ -186,14 +183,15 @@
   }
   let d = self.store.dims
   let p = self.store.palette
-  block(width: 100%, height: d.foot, inset: 0pt, outset: 0pt, {
-    block(width: 100%, height: d.line-thin, fill: p.separation-line)
-    block(
-      width: 100%,
-      height: d.foot - d.line-thin,
-      inset: (top: d.foot-line-skip, left: 0pt, right: 0pt, bottom: 0pt),
-      text(size: .58em, components.left-and-right(foot-left(self), foot-right(self))),
-    )
+  block(width: 100%, height: 100%, inset: 0pt, outset: 0pt, breakable: false, {
+    pad(left: d.sidebar-left, right: d.right-margin, {
+      block(width: 100%, height: d.line-thin, fill: p.separation-line)
+      block(
+        width: 100%,
+        inset: (top: d.foot-line-skip, bottom: 0pt, left: 0pt, right: 0pt),
+        align(left + top, text(size: .58em, components.left-and-right(foot-left(self), foot-right(self)))),
+      )
+    })
   })
 }
 
@@ -218,12 +216,14 @@
       margin: dims.margins(d),
       header: header,
       footer: footer,
+      header-ascent: 0pt,
+      footer-descent: 0pt,
     ),
     config-common(
       slide-level: 2,
       slide-fn: slide,
-      zero-margin-header: false,
-      zero-margin-footer: false,
+      zero-margin-header: true,
+      zero-margin-footer: true,
     ),
     config-methods(
       init: (self: none, body) => {
