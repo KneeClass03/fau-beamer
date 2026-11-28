@@ -54,7 +54,7 @@ Results of executing `PLAN.md`, one section per milestone.
   shows date + slide counter, with " / total" when `total-foot: true`.
 - Known deferrals (see NOTES.md): PDF logos not embeddable on Typst 0.13.1, so logo
   slots are reserved empty for now; real assets land in Step 7.
-- **Examples** (commit `9c9e25f`-series, added after M2 for inspection):
+- **Examples** (added after M2 for inspection):
   `typst/examples/` now contains minimal working examples for the ported features —
   `minimal.typ` (furniture + `total-foot` + explicit `#slide(title:)`),
   `palette.typ` (all six institute palettes), `institute-rw.typ`, `aspect-43.typ`,
