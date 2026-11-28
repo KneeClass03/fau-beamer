@@ -1,13 +1,25 @@
-#import "fau/lib.typ": fau-version, colors
-#import "@preview/touying:0.6.3": *
-#import themes.simple: *
+#import "fau/lib.typ": fau-theme, slide, colors
+#import "@preview/touying:0.6.3": config-info
 
-#show: simple-theme.with(aspect-ratio: "16-9")
+#show: fau-theme.with(
+  config-info(
+    title: [The NEW fau-beamer Template],
+    subtitle: [Typst/touying port of fau-beamer],
+    author: [Tim Roith],
+    institution: [FAU],
+    date: datetime.today().display("[day] [month repr:long] [year]"),
+  ),
+  institute: "FAU",
+  aspect-ratio: "16-9",
+  total-foot: true,
+)
 
-= fau-beamer — Typst port
+= Introduction
 
-Scaffold deck: touying 0.6.3 with the local `fau` package (#fau-version).
-Compiles with `typst compile typst/main.typ` (Typst 0.13.1).
+== First slide
+
+Hello from the `fau` theme: sidebar margin, title bar with separation line, and
+footline with info and page numbers.
 
 == Color palette (FAU)
 
@@ -30,5 +42,3 @@ Compiles with `typst compile typst/main.typ` (Typst 0.13.1).
 )
 
 Institutes: #colors.institutes.keys().join(", ")
-
-Separation line (FAU): #p.separation-line, title font: #p.title-font
