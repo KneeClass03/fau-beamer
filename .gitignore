@@ -284,3 +284,5 @@ TSWLatexianTemp*
 
 main.pdf
 main-poster.pdf
+## Typst build output:
+typst/*.pdf

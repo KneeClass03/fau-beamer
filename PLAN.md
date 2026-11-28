@@ -25,8 +25,11 @@ Source-of-truth mapping (LaTeX → Typst):
   (0.8.x requires Typst 0.15; revisit after v1). Requires Typst ≥ 0.12 for
   PDF-image support; pin the Typst CLI version in CI.
 - The LaTeX tree stays untouched; all new code lives under `typst/`.
-- `typst/fau/` is a local Typst package (`typst.toml`, name `fau`), so decks use
-  `#import "@local/fau:0.1.0": *`; the demo deck `typst/main.typ` mirrors `main.tex`.
+- `typst/fau/` is a Typst package tree (`typst/typst.toml`, name `fau`), so the
+  `typst/` project can later be published to the Typst Universe; inside the repo,
+  decks import it relatively (`#import "fau/lib.typ": ...`) — verified with Typst
+  0.13.1 that `@local/fau:0.1.0` does not self-resolve in-project, while relative
+  imports work. The demo deck `typst/main.typ` mirrors `main.tex`.
 - Build/verify loop: `typst compile typst/main.typ` and `typst watch` during
   development; CI compiles all example decks on push (Step 10).
 
