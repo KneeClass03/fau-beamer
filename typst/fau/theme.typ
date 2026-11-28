@@ -195,6 +195,155 @@
   })
 }
 
+#let title-frame-config(self) = utils.merge-dicts(
+  config-store(frame: "title"),
+  config-page(fill: self.store.palette.base-color),
+)
+
+#let titleimage-frame-config(self) = {
+  let art = self.store.at("title-art", default: none)
+  utils.merge-dicts(
+    title-frame-config(self),
+    config-page(background: if art != none {
+      place(bottom, image(art, width: 100%))
+    }),
+  )
+}
+
+#let fau-outline(self, depth: 1, on-title: auto) = context {
+  let p = self.store.palette
+  let on-title = if on-title == auto {
+    self.store.at("frame", default: "normal") == "title"
+  } else {
+    on-title
+  }
+  let current-fill = if on-title { p.title-font } else { p.base-color }
+  let shaded-fill = if on-title { p.title-font.transparentize(45%) } else { p.base-color-a }
+  let current = utils.current-heading(level: 1)
+  let current-loc = if current != none { current.location() }
+  let nums = (0, 0, 0)
+  for hd in query(heading).filter(hd => hd.level <= depth) {
+    let is-current = depth == 1 and current-loc != none and hd.location() == current-loc
+    if hd.level == 1 {
+      nums.at(0) += 1
+      nums.at(1) = 0
+      nums.at(2) = 0
+    } else if hd.level == 2 {
+      nums.at(1) += 1
+      nums.at(2) = 0
+    } else {
+      nums.at(2) += 1
+    }
+    let num = nums.slice(0, hd.level).map(str).join(".") + "." + h(0.3em)
+    block(
+      inset: (y: .3em, left: if hd.level == 2 { 1.5em } else { 0em }),
+      text(
+        fill: if is-current { current-fill } else { shaded-fill },
+        weight: if is-current { "bold" } else { "regular" },
+        size: if on-title { 1.3em } else { 1.1em },
+        [#num#hd.body],
+      ),
+    )
+  }
+}
+
+#let title-slide(config: (:), body: none) = touying-slide-wrapper(self => {
+  let p = self.store.palette
+  touying-slide(
+    self: self,
+    config: utils.merge-dicts(titleimage-frame-config(self), config),
+    pad(top: 2em, {
+      set text(fill: p.title-font)
+      let t = info-val(self, "title")
+      if t != none { text(size: 2.2em, weight: "bold", t) }
+      let st = info-val(self, "subtitle")
+      if st != none {
+        parbreak()
+        text(size: 1.6em, st)
+      }
+      v(1em)
+      let a = info-val(self, "author")
+      if a != none { text(weight: "bold", a) }
+      let inst = info-val(self, "institution")
+      if inst != none {
+        parbreak()
+        text(size: .8em, inst)
+      }
+      let dt = date-content(self)
+      if dt != none {
+        parbreak()
+        dt
+      }
+      if body != none { body }
+    }),
+  )
+})
+
+#let new-section-slide(config: (:), ..args) = touying-slide-wrapper(self => {
+  touying-slide(
+    self: self,
+    config: utils.merge-dicts(title-frame-config(self), config),
+    pad(top: 2em, {
+      set text(fill: self.store.palette.title-font)
+      text(size: 2em, weight: "bold", utils.display-current-heading(level: 1, numbered: false))
+    }),
+    ..args,
+  )
+})
+
+#let outline-slide(on-title: false, config: (:), ..args) = touying-slide-wrapper(self => {
+  touying-slide(
+    self: self,
+    config: utils.merge-dicts(
+      if on-title { title-frame-config(self) } else { (:) },
+      config,
+    ),
+    pad(top: 1em, {
+      if on-title { set text(fill: self.store.palette.title-font) }
+      fau-outline(self, on-title: on-title)
+    }),
+    ..args,
+  )
+})
+
+#let title-frame(config: (:), ..args) = touying-slide-wrapper(self => {
+  touying-slide(
+    self: self,
+    config: utils.merge-dicts(title-frame-config(self), config),
+    ..args,
+  )
+})
+
+#let titleimage-frame(config: (:), ..args) = touying-slide-wrapper(self => {
+  touying-slide(
+    self: self,
+    config: utils.merge-dicts(titleimage-frame-config(self), config),
+    ..args,
+  )
+})
+
+#let plain-slide(config: (:), ..args) = touying-slide-wrapper(self => {
+  touying-slide(
+    self: self,
+    config: utils.merge-dicts(
+      config-page(header: none, footer: none, margin: (top: 0pt, bottom: 0pt)),
+      config,
+    ),
+    ..args,
+  )
+})
+
+#let blank-slide(config: (:), ..args) = touying-slide-wrapper(self => {
+  touying-slide(
+    self: self,
+    config: utils.merge-dicts(
+      config-page(header: none, footer: none, margin: 0pt),
+      config,
+    ),
+    ..args,
+  )
+})
+
 #let fau-theme(
   institute: "FAU",
   aspect-ratio: "16-9",
@@ -205,11 +354,17 @@
   wordmark-left: none,
   second-logo: none,
   third-logo: none,
+  title-art: auto,
   ..args,
   body,
 ) = {
   let p = colors.palette(institute)
   let d = dims.dims(aspect-ratio: aspect-ratio, scale: scale)
+  let art = if title-art == auto {
+    "art/" + institute + "Title.jpg"
+  } else {
+    title-art
+  }
   show: touying-slides.with(
     config-page(
       ..dims.page-args(aspect-ratio: aspect-ratio, scale: scale),
@@ -222,6 +377,7 @@
     config-common(
       slide-level: 2,
       slide-fn: slide,
+      new-section-slide-fn: new-section-slide,
       zero-margin-header: true,
       zero-margin-footer: true,
     ),
@@ -230,6 +386,7 @@
         set text(size: 25pt * scale)
         show link: set text(fill: p.base-color)
         show cite: set text(fill: p.base-color)
+        set heading(numbering: "1.")
         show heading.where(level: 1): set text(1.4em)
         body
       },
@@ -250,6 +407,7 @@
       wordmark-left: wordmark-left,
       second-logo: second-logo,
       third-logo: third-logo,
+      title-art: art,
       frame: "normal",
     ),
     ..args,
