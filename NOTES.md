@@ -61,3 +61,15 @@ recorded here instead.
   `qpdf`, `pdftocairo`, PyMuPDF all missing), so conversion has to happen outside
   the sandbox (maintainer machine or CI) in Step 7. Until then the theme reserves
   the logo boxes empty (`logo-box` with `path: none`).
+
+## Compiling decks and examples (added with `typst/examples/`)
+
+- Typst confines file access to the project root (the input file's directory by
+  default), so decks in `typst/examples/` importing `../fau/lib.typ` must be
+  compiled with `--root typst`:
+  `typst compile --root typst typst/examples/<name>.typ typst/examples/<name>.pdf`
+  (CI does the same). `typst/main.typ` can also be compiled this way.
+- Fidelity fix while adding the `scale` example: the LaTeX `scale` option scales the
+  paper itself (`\geometry{paperwidth=\scale\dimexpr...}`), so `dims.page-args()`
+  now takes `scale` and `fau-theme` passes it through and scales the base text size
+  (`25pt * scale`) as well. Verified: `scale: 1.2` → 406.4×228.6mm page.

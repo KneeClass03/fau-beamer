@@ -54,6 +54,15 @@ Results of executing `PLAN.md`, one section per milestone.
   shows date + slide counter, with " / total" when `total-foot: true`.
 - Known deferrals (see NOTES.md): PDF logos not embeddable on Typst 0.13.1, so logo
   slots are reserved empty for now; real assets land in Step 7.
+- **Examples** (commit `9c9e25f`-series, added after M2 for inspection):
+  `typst/examples/` now contains minimal working examples for the ported features —
+  `minimal.typ` (furniture + `total-foot` + explicit `#slide(title:)`),
+  `palette.typ` (all six institute palettes), `institute-rw.typ`, `aspect-43.typ`,
+  `scale.typ`, plus an `examples/README.md`. All compile via
+  `typst compile --root typst ...`; CI compiles them too. Verified page sizes from
+  the PDFs: 16:9 = 338.7×190.5mm, 4:3 = 254×190.5mm, `scale: 1.2` = 406.4×228.6mm;
+  PNG renders inspected (title bar, separation lines, footline `n / total`, RW
+  red furniture, palette swatches all correct).
 
 ## M3 — Step 5 (slide variants): pending
 

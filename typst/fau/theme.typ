@@ -214,7 +214,7 @@
   let d = dims.dims(aspect-ratio: aspect-ratio, scale: scale)
   show: touying-slides.with(
     config-page(
-      ..dims.page-args(aspect-ratio: aspect-ratio),
+      ..dims.page-args(aspect-ratio: aspect-ratio, scale: scale),
       margin: dims.margins(d),
       header: header,
       footer: footer,
@@ -227,7 +227,7 @@
     ),
     config-methods(
       init: (self: none, body) => {
-        set text(size: 25pt)
+        set text(size: 25pt * scale)
         show link: set text(fill: p.base-color)
         show cite: set text(fill: p.base-color)
         show heading.where(level: 1): set text(1.4em)

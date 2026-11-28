@@ -59,9 +59,9 @@
   if scale == 1.0 { d } else { scale-val(d, scale) }
 }
 
-#let page-args(aspect-ratio: "16-9") = {
+#let page-args(aspect-ratio: "16-9", scale: 1.0) = {
   let p = papers.at(aspect-ratio)
-  (width: p.width, height: p.height)
+  (width: p.width * scale, height: p.height * scale)
 }
 
 #let margins(d) = (

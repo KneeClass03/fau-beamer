@@ -1,0 +1,18 @@
+# Examples
+
+Minimal working examples for the ported features of the `fau` theme. Compile from
+the repository root:
+
+```sh
+typst compile --root typst typst/examples/<name>.typ typst/examples/<name>.pdf
+```
+
+- `minimal.typ` — smallest deck: title bar with separation line, sidebar margin,
+  footline with `n / total` (`total-foot: true`), and an explicit
+  `#slide(title: ...)` call.
+- `palette.typ` — color palettes (base/dark + shades A–D, separation line, title
+  font) of all six institutes (`colors.palette`).
+- `institute-rw.typ` — per-institute theming via `institute: "RW"` (furniture and
+  link colors switch to the RW palette).
+- `aspect-43.typ` — 4:3 geometry via `aspect-ratio: "4-3"`.
+- `scale.typ` — whole-canvas scaling via `scale: 1.2`.
