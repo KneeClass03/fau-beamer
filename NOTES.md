@@ -33,3 +33,31 @@ recorded here instead.
   this matches plain RGB arithmetic (e.g. FAU base!62.5 → rgb(96, 125, 163)).
 - `color.lighten()` produced identical components for the tested case, but
   `color.mix(..., space: rgb)` is used to stay explicit about the color space.
+
+## Theme construction on touying 0.6.3 (Step 4)
+
+- API verified against the cached package source (`~/.cache/typst/packages/preview/
+  touying/0.6.3`): a custom theme is `touying-slides.with(config-page(...),
+  config-common(slide-level:, slide-fn:, zero-margin-header/footer: false, ...),
+  config-methods(init:), config-colors(...), config-store(...))` used as a show rule.
+  `config-page(..args)` forwards extra named args to `set page`. Header/footer are
+  functions `self => content` placed inside the top/bottom margins when
+  `zero-margin-*: false`. Page numbers: `utils.slide-counter.display()` and
+  `utils.last-slide-number`.
+- `self.info` contains *all* `config-info` keys, with unset ones as `auto`/`none`
+  (e.g. `short-title: auto`) — theme code must treat both as absent (see `info-val`
+  in `theme.typ`); a plain `!= none` check lets `auto` through and breaks
+  `array.join` on content.
+- Custom `slide(title: auto, config: (:), ..args)` wrapper sets `self.store.title`;
+  the header falls back to `utils.display-current-heading(level: self.slide-level,
+  numbered: false)` for heading-based slides.
+
+## Assets (affects Step 7)
+
+- Typst 0.13.1 cannot embed PDF images ("unknown image format"), so the PDF
+  wordmarks/Kennung in `template-art/` cannot be used directly; they must be
+  converted to SVG (or PNG) first.
+- The sandbox has no PDF converter (`pdf2svg`, `mutool`, `inkscape`, `gs`,
+  `qpdf`, `pdftocairo`, PyMuPDF all missing), so conversion has to happen outside
+  the sandbox (maintainer machine or CI) in Step 7. Until then the theme reserves
+  the logo boxes empty (`logo-box` with `path: none`).

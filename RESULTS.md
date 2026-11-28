@@ -28,7 +28,32 @@ Results of executing `PLAN.md`, one section per milestone.
 - Branch `typst-port` at `a5f8ab9`; draft PR #1
   (https://github.com/KneeClass03/fau-beamer/pull/1) is updated by the pushes.
 
-## M2 — Steps 3–4 (geometry, theme skeleton): pending
+## M2 — Steps 3–4 (geometry, theme skeleton): done
+
+- **Step 3** (commit `2aedale`): `typst/fau/dims.typ` ports the geometry from
+  `beamerthemefau.sty` / `beamerouterthemefau.sty` — `papers` (16:9 = 338.7×190.5mm,
+  4:3 = 254×190.5mm), `base-dims` per aspect ratio (sidebar-left, header, title,
+  line widths, foot, wordmark sizes, right margin), `dims(aspect-ratio, scale)`
+  with length scaling for the `scale` option, `page-args()`, `margins()`.
+  Verified via `typst query`: 16:9 paper = 960.09×540pt, sidebar-left = 40.82pt
+  (14.4mm), title = 93.54pt (33mm), scale 1.5 on 4:3 sidebar = 45.92pt (16.2mm).
+- **Step 4** (commit `016cbc7`): `typst/fau/theme.typ` implements `fau-theme` on
+  touying 0.6.3 (`touying-slides.with(config-page/config-common/config-methods/
+  config-colors/config-store)`): page size + margins from `dims.typ` (left margin =
+  sidebar), header = headline strip + frame title bar (title left, logo space
+  right, thick separation line), footer = thin line + institute·author·title left,
+  date + `n / total` right (`total-foot` option), per-slide `frame: "title"`
+  variant hooks (title-frame header/footer) ready for M3. Options: `institute`,
+  `aspect-ratio`, `scale`, `total-foot`, `wordmark`, `wordmark-title`,
+  `wordmark-left`, `second-logo`, `third-logo`; `config-info` passes through via
+  `..args`. `typst/main.typ` now uses `fau-theme` (FAU, 16:9) with a palette slide.
+- **Verification**: `typst compile typst/main.typ` clean; PNG renders inspected —
+  title bar with slide title, thick blue separation line, thin blue line above
+  footline, footer with info + page numbers, swatch grid all present, no overlaps.
+  Footer logic probe: `foot-left` = "FAU · Tim Roith · The Title"; `foot-right`
+  shows date + slide counter, with " / total" when `total-foot: true`.
+- Known deferrals (see NOTES.md): PDF logos not embeddable on Typst 0.13.1, so logo
+  slots are reserved empty for now; real assets land in Step 7.
 
 ## M3 — Step 5 (slide variants): pending
 
