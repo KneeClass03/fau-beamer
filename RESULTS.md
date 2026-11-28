@@ -70,7 +70,27 @@ Results of executing `PLAN.md`, one section per milestone.
   renders of all examples: title fully visible at ~23–33mm, thick line at
   36–38mm, nothing clipped at y=0; all decks still compile.
 
-## M3 — Step 5 (slide variants): pending
+## M3 — Step 5 (slide variants): done
+
+- **Step 5** (commits `61a2a13`, `e9efd33`): `typst/fau/theme.typ` now provides
+  `title-slide()`, automatic section pages (`new-section-slide-fn`), `outline-slide()`,
+  `title-frame`, `titleimage-frame`, `plain-slide`, `blank-slide`; exported from
+  `fau/lib.typ`. `main.typ` and the new `typst/examples/slides.typ` exercise all of
+  them. Institute title art (JPGs) copied to `typst/fau/art/`; `title-art` option
+  defaults to `art/<Institute>Title.jpg`.
+- Slide mechanics: title/section/titleimage frames use `frame: "title"` in the store
+  (base-color page fill, title-header variant, no footline); the title slide adds the
+  title art as a page `background`. Section pages show the section title big in
+  title-font color. `outline-slide` renders a beamer-style ToC: numbered sections,
+  current section bold in the base/title color, all others shaded; no dot leaders or
+  page numbers.
+- **Verification**: all decks compile (`main.typ` + 6 examples); OCR + pixel scans of
+  the rendered pages confirm: title page (blue, white title block, title art at the
+  bottom), section pages (blue, big white title), outline slide (numbered entries,
+  current bright, others shaded), title/titleimage frames, plain/blank slides.
+- Deviations from the LaTeX behavior are recorded in NOTES.md (section pages show the
+  section title instead of a `[currentsection]` ToC because `query()`/`outline()`
+  inside touying's auto-generated section slides only sees later headings).
 
 ## M4 — Steps 6–7 (content elements, art): pending
 

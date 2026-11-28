@@ -84,6 +84,31 @@ recorded here instead.
 - Note: `grid` has no `width`/`height` parameters in Typst 0.13 — size grids via a
   wrapping `block(width: 100%, height: 100%)` or use `place`.
 
+## Slide variants on touying 0.6.3 (Step 5)
+
+- Per-slide furniture switching: a slide wrapper merges `config-store(frame: "title")`
+  + `config-page(fill: ...)` into the slide's `config`; the theme's `header`/`footer`
+  dispatch on `self.store.frame`. NOTE: functions called in the slide *body* (e.g. the
+  outline) see the unmerged `self` — pass explicit flags (e.g. `on-title:`) instead of
+  reading `self.store.frame` there, otherwise colors are wrong on title frames.
+- Auto section slides: registered via `config-common(new-section-slide-fn:)`. Inside
+  those auto-generated slides, `query(heading)` / `outline()` only see headings
+  *after* the current position (touying's split/frozen-state machinery), so the
+  section page shows the big section title (`display-current-heading(level: 1,
+  numbered: false)`) instead of the LaTeX `[currentsection]` ToC. Full outlines work
+  on regular slides via `outline-slide`.
+- ToC numbering: `counter(heading).at(...)` returns frozen (0) values inside touying
+  slides, so the outline numbers entries by enumeration order. Level-1 headings are
+  numbered globally with `set heading(numbering: "1.")` in `init` (level-2 headings are
+  consumed as slides and use `numbered: false` in the title bar, so this is safe).
+- `outline()` entries show dot leaders + page numbers by default and `outline()` has
+  no `fill:` param in 0.13 — the custom ToC is built from `query(heading)` instead.
+- File paths in `image(...)` resolve relative to the *source file* in Typst 0.13.1
+  (observed: `"fau/art/..."` inside `fau/theme.typ` searched at `fau/fau/art/...`), so
+  the theme uses `art/<Inst>Title.jpg`. The six `<Inst>Title.jpg` were copied from
+  `template-art/` into `typst/fau/art/` (self-contained package dir; PDF wordmarks
+  still pending conversion, see above).
+
 ## Compiling decks and examples (added with `typst/examples/`)
 
 - Typst confines file access to the project root (the input file's directory by

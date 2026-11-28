@@ -16,3 +16,6 @@ typst compile --root typst typst/examples/<name>.typ typst/examples/<name>.pdf
   link colors switch to the RW palette).
 - `aspect-43.typ` — 4:3 geometry via `aspect-ratio: "4-3"`.
 - `scale.typ` — whole-canvas scaling via `scale: 1.2`.
+- `slides.typ` — slide variants: `title-slide()`, automatic section pages,
+  `outline-slide()`, `title-frame`, `titleimage-frame`, `plain-slide`,
+  `blank-slide`.
