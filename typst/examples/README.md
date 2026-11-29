@@ -4,8 +4,11 @@ Minimal working examples for the ported features of the `fau` theme. Compile fro
 the repository root:
 
 ```sh
-typst compile --root typst typst/examples/<name>.typ typst/examples/<name>.pdf
+typst compile --root typst --font-path typst/fonts typst/examples/<name>.typ typst/examples/<name>.pdf
 ```
+
+(`--font-path typst/fonts` makes the bundled Arimo font available; without it the
+theme falls back to the system default font.)
 
 - `minimal.typ` — smallest deck: title bar with separation line, sidebar margin,
   footline with `n / total` (`total-foot: true`), and an explicit
@@ -19,3 +22,5 @@ typst compile --root typst typst/examples/<name>.typ typst/examples/<name>.pdf
 - `slides.typ` — slide variants: `title-slide()`, automatic section pages,
   `outline-slide()`, `title-frame`, `titleimage-frame`, `plain-slide`,
   `blank-slide`.
+- `content.typ` — content elements: `fau-block` (incl. columns and empty title),
+  list markers, overlays (`#pause`), `#alert`, links, math symbols, figures.

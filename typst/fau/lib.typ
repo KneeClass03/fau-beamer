@@ -1,5 +1,8 @@
 #import "colors.typ"
 #import "dims.typ"
+#import "fonts.typ"
+#import "symbols.typ"
+#import "elements.typ": fau-block
 #import "theme.typ": (
   fau-theme,
   slide,

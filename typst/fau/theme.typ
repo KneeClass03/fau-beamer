@@ -12,6 +12,8 @@
 )
 #import "colors.typ"
 #import "dims.typ"
+#import "fonts.typ"
+#import "elements.typ": fau-palette, fau-list-markers
 
 #let slide(title: auto, config: (:), ..args) = touying-slide-wrapper(self => {
   if title != auto {
@@ -83,7 +85,7 @@
       inset: 0pt,
       block(
         inset: (top: d.title-title-skip, bottom: d.title-skip),
-        align(left + bottom, text(size: 1.7em, weight: "bold", slide-title(self))),
+        align(left + bottom, text(size: fonts.sizes.LARGE, weight: "bold", slide-title(self))),
       ),
       block(
         inset: (top: d.title-title-skip, bottom: d.title-skip),
@@ -261,7 +263,7 @@
     pad(top: 2em, {
       set text(fill: p.title-font)
       let t = info-val(self, "title")
-      if t != none { text(size: 2.2em, weight: "bold", t) }
+      if t != none { text(size: fonts.sizes.huge, weight: "bold", t) }
       let st = info-val(self, "subtitle")
       if st != none {
         parbreak()
@@ -363,9 +365,9 @@
   aspect-ratio: "16-9",
   scale: 1.0,
   total-foot: false,
-  wordmark: none,
-  wordmark-title: none,
-  wordmark-left: none,
+  wordmark: auto,
+  wordmark-title: auto,
+  wordmark-left: auto,
   second-logo: none,
   third-logo: none,
   title-art: auto,
@@ -379,6 +381,13 @@
     "art/" + institute + "Title.jpg"
   } else {
     title-art
+  }
+  let wm = if wordmark == auto { "art/FAUWortmarkeBlau.svg" } else { wordmark }
+  let wm-title = if wordmark-title == auto { "art/FAUWortmarkeWhite.svg" } else { wordmark-title }
+  let wm-left = if wordmark-left == auto {
+    "art/" + institute + "KennungWhite.svg"
+  } else {
+    wordmark-left
   }
   show: touying-slides.with(
     config-page(
@@ -398,11 +407,13 @@
     ),
     config-methods(
       init: (self: none, body) => {
-        set text(size: 25pt * scale)
+        set text(font: fonts.font-family, size: 25pt * scale)
+        set list(marker: fau-list-markers)
         show link: set text(fill: p.base-color)
         show cite: set text(fill: p.base-color)
         set heading(numbering: "1.")
         show heading.where(level: 1): set text(1.4em)
+        fau-palette.update(p)
         body
       },
       alert: utils.alert-with-primary-color,
@@ -418,9 +429,9 @@
       dims: d,
       page-height: page.height,
       total-foot: total-foot,
-      wordmark: wordmark,
-      wordmark-title: wordmark-title,
-      wordmark-left: wordmark-left,
+      wordmark: wm,
+      wordmark-title: wm-title,
+      wordmark-left: wm-left,
       second-logo: second-logo,
       third-logo: third-logo,
       title-art: art,

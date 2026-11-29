@@ -19,7 +19,7 @@ jobs:
           sudo mv /tmp/typst-x86_64-unknown-linux-musl/typst /usr/local/bin/typst
       - name: Compile demo deck and examples
         run: |
-          typst compile --root typst typst/main.typ typst/main.pdf
+          typst compile --root typst --font-path typst/fonts typst/main.typ typst/main.pdf
           for f in typst/examples/*.typ; do
-            typst compile --root typst "$f" "${f%.typ}.pdf"
+            typst compile --root typst --font-path typst/fonts "$f" "${f%.typ}.pdf"
           done
