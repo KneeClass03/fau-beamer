@@ -25,6 +25,8 @@ section page.
 
 == Another slide
 
+An ordinary slide between the section page and the outline.
+
 #outline-slide(on-title: true)
 
 #title-frame[

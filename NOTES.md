@@ -120,3 +120,27 @@ recorded here instead.
   paper itself (`\geometry{paperwidth=\scale\dimexpr...}`), so `dims.page-args()`
   now takes `scale` and `fau-theme` passes it through and scales the base text size
   (`25pt * scale`) as well. Verified: `scale: 1.2` → 406.4×228.6mm page.
+
+## M3 bug fixes (found by pixel/OCR review of the `slides.typ` renders)
+
+- Footline text was invisible on normal slides: in the page-footer margin, content
+  stacked after the fixed-height separation-line block is dropped (reproduced in
+  plain Typst 0.13.1 without touying). `footer` now mirrors the header pattern from
+  the M2 fix: the thin line is `place(top, ...)`-pinned, the text row sits in a
+  padded block below it.
+- Both separation lines (title bar, footline) now run from the sidebar to the right
+  page edge (`width: 100% - sidebar-left`), matching the LaTeX
+  `wd=\paperwidth-SideBarWidthLeft` in `frametitlewrapper`/`footwrapper`.
+- `title-frame` / `titleimage-frame` now set `text(fill: palette.title-font)` via
+  touying-slide's `setting` (the LaTeX `[title]`/`[titleimage]` keys apply
+  `\usebeamercolor[fg]{title page}`); body text was black on the base color.
+- Title art height is now `page-height - header - title-inner - title-line`
+  (145.5mm at 16:9, using the inner `TitleHeight=30mm` like the LaTeX `titleimage`
+  key) with `fit: "stretch"`, bottom-aligned. Previously `width: 100%` alone made
+  the 16:9 JPG cover the whole page. `dims.typ` gained `title-inner` (30mm) and the
+  store gained `page-height`.
+- touying 0.6.3 drops an empty slide-level heading when it is immediately followed
+  by a slide wrapper (`_get-slide-fn(..., default: none)` returns `none` in the
+  wrapper branch of `split-content-into-slides`), so `== Another slide` in
+  `examples/slides.typ` produced no page; the example now gives the slide a body
+  (deck is 10 pages again).

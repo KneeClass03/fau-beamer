@@ -67,7 +67,7 @@
     place(
       bottom,
       dx: d.sidebar-left,
-      block(width: 100% - d.sidebar-left - d.right-margin, height: d.line-thick, fill: p.separation-line),
+      block(width: 100% - d.sidebar-left, height: d.line-thick, fill: p.separation-line),
     )
     pad(left: d.sidebar-left, right: d.right-margin, middle)
   })
@@ -184,11 +184,15 @@
   let d = self.store.dims
   let p = self.store.palette
   block(width: 100%, height: 100%, inset: 0pt, outset: 0pt, breakable: false, {
+    place(
+      top,
+      dx: d.sidebar-left,
+      block(width: 100% - d.sidebar-left, height: d.line-thin, fill: p.separation-line),
+    )
     pad(left: d.sidebar-left, right: d.right-margin, {
-      block(width: 100%, height: d.line-thin, fill: p.separation-line)
       block(
         width: 100%,
-        inset: (top: d.foot-line-skip, bottom: 0pt, left: 0pt, right: 0pt),
+        inset: (top: d.line-thin + d.foot-line-skip, bottom: 0pt, left: 0pt, right: 0pt),
         align(left + top, text(size: .58em, components.left-and-right(foot-left(self), foot-right(self)))),
       )
     })
@@ -202,10 +206,12 @@
 
 #let titleimage-frame-config(self) = {
   let art = self.store.at("title-art", default: none)
+  let d = self.store.dims
+  let art-height = self.store.page-height - d.header - d.title-inner - d.title-line
   utils.merge-dicts(
     title-frame-config(self),
     config-page(background: if art != none {
-      place(bottom, image(art, width: 100%))
+      place(bottom, image(art, width: 100%, height: art-height, fit: "stretch"))
     }),
   )
 }
@@ -310,6 +316,10 @@
   touying-slide(
     self: self,
     config: utils.merge-dicts(title-frame-config(self), config),
+    setting: body => {
+      set text(fill: self.store.palette.title-font)
+      body
+    },
     ..args,
   )
 })
@@ -318,6 +328,10 @@
   touying-slide(
     self: self,
     config: utils.merge-dicts(titleimage-frame-config(self), config),
+    setting: body => {
+      set text(fill: self.store.palette.title-font)
+      body
+    },
     ..args,
   )
 })
@@ -360,6 +374,7 @@
 ) = {
   let p = colors.palette(institute)
   let d = dims.dims(aspect-ratio: aspect-ratio, scale: scale)
+  let page = dims.page-args(aspect-ratio: aspect-ratio, scale: scale)
   let art = if title-art == auto {
     "art/" + institute + "Title.jpg"
   } else {
@@ -367,7 +382,7 @@
   }
   show: touying-slides.with(
     config-page(
-      ..dims.page-args(aspect-ratio: aspect-ratio, scale: scale),
+      ..page,
       margin: dims.margins(d),
       header: header,
       footer: footer,
@@ -401,6 +416,7 @@
     config-store(
       palette: p,
       dims: d,
+      page-height: page.height,
       total-foot: total-foot,
       wordmark: wordmark,
       wordmark-title: wordmark-title,

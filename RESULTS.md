@@ -91,6 +91,13 @@ Results of executing `PLAN.md`, one section per milestone.
 - Deviations from the LaTeX behavior are recorded in NOTES.md (section pages show the
   section title instead of a `[currentsection]` ToC because `query()`/`outline()`
   inside touying's auto-generated section slides only sees later headings).
+- **Bug fixes** (after pixel/OCR review of the `slides.typ` render): footline text now
+  renders on normal slides (`FAU · author · short-title` left, `date  n / total`
+  right), both separation lines reach the right page edge, `title-frame`/
+  `titleimage-frame` text is white on the base color, the title art is bottom-aligned
+  at 145.5mm height (top 45mm stays solid base color, like LaTeX `[titleimage]`), and
+  the empty `== Another slide` heading yields a page again (10 pages total). Details
+  in NOTES.md.
 
 ## M4 — Steps 6–7 (content elements, art): pending
 
