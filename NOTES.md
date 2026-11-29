@@ -144,3 +144,33 @@ recorded here instead.
   wrapper branch of `split-content-into-slides`), so `== Another slide` in
   `examples/slides.typ` produced no page; the example now gives the slide a body
   (deck is 10 pages again).
+
+## M4 notes (Steps 6–7)
+
+- Fonts: Typst 0.13.1 only bundles DejaVu Sans Mono / Libertinus Serif / New
+  Computer Modern, so Arimo (metric-compatible with Arial/Helvetica, the LaTeX
+  fallback chain) was downloaded as variable TTFs into `typst/fonts/` and passed
+  via `--font-path typst/fonts`. The theme font list
+  `("Arimo", "Liberation Sans", "Arial", "Helvetica")` therefore leaves benign
+  "unknown font family" warnings for the three missing fallbacks; Arimo resolves.
+- Math stays serif by default (Typst bundles New Computer Modern for math), which
+  matches beamer's `\usefonttheme[onlymath]{serif}` — no extra config needed.
+- List markers: PLAN.md said "triangle for level 1", but
+  `styles/beamerinnerthemefau.sty` sets `itemize items` to `[triangle]` only and
+  overrides `itemize item`/`subitem` with `$\bullet$`/`$\circ$`; the port follows
+  the item/subitem templates (`fau-list-markers = ([•], [○])`), verified in the
+  `content.typ` render.
+- Assets: no pdf2svg/mutool/Inkscape in the sandbox, so the wordmark/Kennung PDFs
+  were converted with pymupdf (`page.get_svg_image()`), one SVG per page, into
+  `typst/fau/art/`. Typst 0.13.1 cannot embed PDF pages as images, hence SVG.
+- `touying-equation` accepts a raw block or string body (not `$...$` math
+  content); the `<eq:...>` label attaches to touying's metadata mark, which makes
+  Typst emit a benign "content labelled multiple times" warning — `@eq:...`
+  references resolve correctly ("Equation 1" in the render).
+- `#pause` in a static (non-dynamic) export produces one page per overlay state,
+  so `content.typ` has 7 pages for 6 slides; the footline `n / total` counts
+  logical slides (touying's `last-slide-number`).
+- Git: the Step 6 commit's theme defaults already reference the Step 7 SVGs, so
+  the two commits were pushed together — every pushed head compiles in CI.
+- Deferred (follow-ups): mid-deck `\switchinstitute`, poster theme, PPTX/HTML
+  export.

@@ -99,6 +99,37 @@ Results of executing `PLAN.md`, one section per milestone.
   the empty `== Another slide` heading yields a page again (10 pages total). Details
   in NOTES.md.
 
-## M4 — Steps 6–7 (content elements, art): pending
+## M4 — Steps 6–7 (content elements, art): done
+
+- **Step 6** (commit `75676bd`): content elements ported —
+  `typst/fau/fonts.typ` (sans font chain + em size ladder tiny…Huge from
+  `beamerfontthemefau.sty`, base 25pt × `scale`), `typst/fau/symbols.typ` (math
+  helpers from `styles/symbols.sty`: `norm`, `R`, `argmin`, `ran`, …),
+  `typst/fau/elements.typ` (`fau-block(title)[body]` with base-dark title bar and
+  light body, empty title allowed; `fau-list-markers` = `•` / `○`). `theme.typ`
+  wires them in: `set text(font: …, size: 25pt * scale)`, `set list(marker: …)`,
+  link/cite/alert colored in the base color, frametitle = LARGE bold, title-slide
+  title = huge bold. Arimo variable TTFs (Arial/Helvetica-metric) added under
+  `typst/fonts/`; CI and examples compile with `--font-path typst/fonts`.
+  New `typst/examples/content.typ` exercises all of it.
+- **Step 7** (commit `893f85a`): the 20 wordmark/Kennung PDFs from `template-art/`
+  converted once to SVG (pymupdf; Typst 0.13.1 cannot embed PDF pages as images)
+  into `typst/fau/art/`; `wordmark` / `wordmark-title` / `wordmark-left` `auto`
+  defaults now resolve to `FAUWortmarkeBlau.svg` / `FAUWortmarkeWhite.svg` /
+  `<Inst>KennungWhite.svg`, and `title-art: auto` stays `art/<Inst>Title.jpg`.
+- **Verification**: all 8 decks (`main.typ` + 7 examples) compile with exit 0.
+  PNG renders inspected: `content.typ` shows blocks (dark title bar + light body,
+  two-column grid, empty-title block), list markers `•` level 1 / `○` level 2 /
+  `1.` enumerate, `#pause` hiding the second item on the first exported page,
+  `#alert` + links in base color, math symbols ($norm(x)$, $x in R$, $X -> Y$),
+  a figure with caption, and a `touying-equation` numbered (1) with `@eq:emc2`
+  resolving to "Equation 1". `main.typ` normal slide: Arimo sans, blue Kennung
+  wordmark right in the header, blue separation line, footline with all fields +
+  `n / total`; `title-frame` dark with white wordmark; `titleimage-frame` with the
+  title JPG at the bottom. Speaker notes use touying's built-in `#speaker-note`.
+- Deviations/details in NOTES.md (list markers follow `itemize item`/`subitem` =
+  bullet/circ, not the `[triangle]` items template; step 6+7 commits were pushed
+  together because the step-6 theme defaults already reference the step-7 SVGs).
+- Branch `typst-port` at `893f85a` (+ docs commit); draft PR #1 updated by the push.
 
 ## M5 — Steps 8–10 (demo deck, verification, docs/CI): pending
