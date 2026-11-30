@@ -19,6 +19,102 @@ Typically you would start your LaTeX document with
 
 where the first line loads the beamer class and the second line employs the template. In the following we will explain some of the optional arguments you can pass to ```beamerthemefau```.
 
+## :rocket: Typst (touying) port
+
+A port of this template to [Typst](https://typst.app/) using the
+[touying](https://typst.app/universe/package/touying) presentation package lives
+in [`typst/`](typst/) (package `fau`, entrypoint `typst/fau/lib.typ`). It is
+developed on the `typst-port` branch (see the draft PR).
+
+Quick start:
+
+```typst
+#import "fau/lib.typ": *
+#import "@preview/touying:0.6.3": config-info
+
+#show: fau-theme.with(
+  config-info(
+    title: [My Talk],
+    short-title: [My Talk],
+    subtitle: [A subtitle],
+    author: [Jane Doe],
+    institution: [Friedrich-Alexander-Universität Erlangen-Nürnberg],
+    date: datetime.today(),
+  ),
+  institute: "FAU",
+  aspect-ratio: "16-9",
+  total-foot: true,
+)
+
+#title-slide()
+
+= Section
+
+== Slide
+
+Hello #alert[world]!
+```
+
+Build from the repository root (Typst ≥ 0.13):
+
+```sh
+typst compile --root typst --font-path typst/fonts typst/main.typ main.pdf
+```
+
+(`--font-path typst/fonts` makes the bundled Arimo font available; the theme
+font chain is `("Arimo", "Liberation Sans", "Arial", "Helvetica")`.)
+
+### Options of `fau-theme`
+
+| Option | LaTeX equivalent | Meaning |
+| --- | --- | --- |
+| `institute: "FAU"` | `institute=FAU` | one of FAU, Med, Nat, Phil, RW, Tech — selects palette, `<Inst>KennungWhite`, `<Inst>Title.jpg` |
+| `aspect-ratio: "16-9"` | `aspectratio=169` / `43` | `"16-9"` (338.7×190.5mm) or `"4-3"` (254×190.5mm) |
+| `scale: 1.0` | `scale=1.` | scales paper, margins and base font |
+| `total-foot: true` | `InsertTotalFoot` | footline shows `n / total` |
+| `wordmark` / `wordmark-title` / `wordmark-left` | `WordMark` etc. | logo paths in the title bar / title frames (`auto` = bundled SVGs) |
+| `second-logo` / `third-logo` | `SecondLogo` / `ThirdLogo` | extra logos in the title bar |
+| `title-art: auto` | `<Inst>Title.jpg` | title-image background (`auto` = bundled `art/<Inst>Title.jpg`) |
+
+Slide variants: `title-slide()`, automatic section pages, `outline-slide(on-title:)`,
+`title-frame`, `titleimage-frame`, `plain-slide`, `blank-slide`, and
+`slide(title:, subtitle:, align:)` for explicit slides (incl. top/bottom
+alignment). Content elements: `fau-block(title)[body]`, itemize/enumerate
+markers, overlays (`#pause`, `#uncover`, `#item-by-item`), `#alert`, colored
+links/citations, `figure`, labeled equations (`@eq:...`, `touying-equation`),
+`#speaker-note`, Hayagriva `bibliography`, and the math helpers from
+`styles/symbols.sty` in `fau/symbols.typ` (`norm`, `R`, `argmin`, …).
+
+Minimal working examples for all features are in [`typst/examples/`](typst/examples/)
+(compiled in CI); the full demo deck mirroring `main.tex` is `typst/main.typ`
++ `typst/sections/`.
+
+### Parity checklist (LaTeX → Typst)
+
+| Beamer feature | LaTeX source | Typst port | Status |
+| --- | --- | --- | --- |
+| Institute palettes + shades A–D | `fau-colors.sty`, `beamercolorthemefau.sty` | `fau/colors.typ` | done, values verified against the table below |
+| Page geometry, sidebar, scale | `beamerthemefau.sty`, `beamerouterthemefau.sty` | `fau/dims.typ` | done, page sizes verified (16:9/4:3/scale) |
+| Headline/frametitle/footline | `beamerouterthemefau.sty` | `fau/theme.typ` | done, render-checked |
+| Title/section/outline/`[title]`/`[titleimage]`/`plain`/`blank` frames | `main.tex`, section templates | `title-slide()` … `blank-slide` | done, render-checked |
+| Fonts (Helvetica-like sans, size ladder) | `beamerfontthemefau.sty` | `fau/fonts.typ` + `typst/fonts/Arimo*.ttf` | done (Arimo as Arial-metric stand-in) |
+| Blocks | `beamerinnerthemefau.sty` | `fau-block` | done, incl. overlays inside blocks |
+| Itemize/enumerate markers | `itemize item`/`subitem` (`$\bullet$`/`$\circ$`) | `set list(marker: …)` | done |
+| Overlays `\pause`, `<+(1)->` | beamer overlays | `#pause`, `#uncover`, `#only`, `#item-by-item` | done |
+| Alerted text, link/cite colors | `\alert`, hyperref colors | `alert`, `show link`/`show cite` | done |
+| Columns/minipages, figures | `columns`, `figure` | `grid`, `figure` | done |
+| Labeled equations | `equation`/`align` + `\label` | `set math.equation(numbering:)` + `@eq:…` | done |
+| Bibliography (biblatex) | `bibliography.bib` | Hayagriva `bibliography("bibliography.bib", style: "ieee")` | done — deviation: no bundled CSL equivalent of biblatex `alphabetic`; drop in a custom `.csl` via `style:` if needed |
+| Math symbols | `styles/symbols.sty` | `fau/symbols.typ` | done |
+| Wordmarks/Kennungen/title art | `template-art/*.pdf`, `*.jpg` | `typst/fau/art/*.svg` (converted), `*.jpg` | done |
+| Per-institute theming | `institute=…` | `institute: "…"` | done, all six decks compiled + pixel-verified |
+| `InsertTotalFoot` | option | `total-foot: true` | done |
+| `\switchinstitute` mid-deck | `\switchinstitute{…}` | — | **follow-up** (per-institute decks instead) |
+| Poster theme | `beamerposterthemefau.sty` | — | follow-up |
+| `AdjustTheme` escape hatch | `AdjustTheme` | — | follow-up |
+| 4:3 output | `aspectratio=43` | `aspect-ratio: "4-3"` | compiles; visual check pending |
+| PPTX/HTML export | — | touying-exporter | follow-up |
+
 ## :fleur_de_lis: Choosing The Institute
 
 The option ```institute``` specifies which institute template should be used. For example

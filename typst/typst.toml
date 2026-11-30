@@ -1,0 +1,6 @@
+[package]
+name = "fau"
+version = "0.1.0"
+entrypoint = "fau/lib.typ"
+description = "FAU corporate design presentation theme for Typst, ported from fau-beamer to touying"
+license = "GPL-2.0-only"
