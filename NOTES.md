@@ -174,3 +174,36 @@ recorded here instead.
   the two commits were pushed together — every pushed head compiles in CI.
 - Deferred (follow-ups): mid-deck `\switchinstitute`, poster theme, PPTX/HTML
   export.
+
+## M5 notes (Steps 8–10)
+
+- No TeX toolchain in the sandbox, so per PLAN.md Step 9 the reference output is
+  the screenshots/color table in README.md (no LaTeX file is modified).
+- Bibliography: Typst 0.13.1 has no built-in `"alphabetical"` CSL style (that is a
+  biblatex style); the demo uses `style: "ieee"` (numeric `[1]`). A custom `.csl`
+  can be dropped in via `style: "path/to.csl"`. biblatex options
+  (defernumbers, giveninits, …) do not port 1:1.
+- Typst 0.13.1 quirk: `context` only evaluates when it is a function-return
+  expression or a standalone markup expression — in a `let` RHS or call-argument
+  position it yields a lazy `context` element ("context does not have field …").
+  Consequence: `fau-block` must not read the palette via `context` around its
+  body. It now emits labeled content (`#title<fau-block-title>`,
+  `#body<fau-block-body>`) and `fau-theme` styles both with `show` rules that
+  close over the palette — the body stays in the direct content tree, so touying
+  overlay marks (`#pause` etc.) inside block bodies are processed (touying
+  panics on leftover marks inside `context`/`metadata`).
+- `slide()` gained `subtitle:` (shown under the frametitle, beamer frame
+  subtitle) and `align:` (top/bottom body alignment, beamer `[t]`/`[b]`). The
+  frametitle cell now spans headline+title bar with bottom alignment, so
+  two-line titles are no longer clipped at the page top; the title slide was
+  tightened (pad 1em, subtitle 1.3em) so title+subtitle+author+institution+date
+  fit on one page (previously the institution/date spilled onto a second page).
+- touying static export artifact: a paused subslide whose content overflows one
+  physical page emits an extra empty page; the demo's equations slide was
+  shortened to fit (state 2 on one page).
+- Footline `n / total` counts logical slides (touying `last-slide-number`);
+  physical PDF pages additionally include one page per overlay state.
+- Sandbox note: the sandbox was reset between sessions — the Typst 0.13.1 binary
+  (`~/.local/bin/typst`, via `gh release download v0.13.1 --repo typst/typst`)
+  and pymupdf had to be reinstalled; the touying package cache re-downloads on
+  first compile.
