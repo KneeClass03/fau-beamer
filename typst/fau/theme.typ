@@ -15,11 +15,24 @@
 #import "fonts.typ"
 #import "elements.typ": fau-palette, fau-list-markers
 
-#let slide(title: auto, config: (:), ..args) = touying-slide-wrapper(self => {
+#let slide(title: auto, subtitle: auto, align: auto, config: (:), ..args) = touying-slide-wrapper(self => {
   if title != auto {
     self.store.title = title
   }
-  touying-slide(self: self, config: config, ..args)
+  if subtitle != auto {
+    self.store.subtitle = subtitle
+  }
+  let body = args.pos().at(0, default: none)
+  touying-slide(
+    self: self,
+    config: config,
+    ..if align != auto and body != none {
+      (block(width: 100%, height: 100%, inset: 0pt, std.align(align, body)),)
+    } else if body != none {
+      (body,)
+    },
+    ..args.named(),
+  )
 })
 
 #let slide-title(self) = {
@@ -78,16 +91,25 @@
 #let normal-header(self) = {
   let d = self.store.dims
   header-body(self, {
-    block(width: 100%, height: d.header)
     grid(
       columns: (1fr, auto),
       column-gutter: d.title-skip,
       inset: 0pt,
       block(
-        inset: (top: d.title-title-skip, bottom: d.title-skip),
-        align(left + bottom, text(size: fonts.sizes.LARGE, weight: "bold", slide-title(self))),
+        height: d.header + d.title,
+        inset: (top: 0pt, bottom: d.title-skip),
+        align(left + bottom, {
+          set par(leading: 0.2em)
+          text(size: fonts.sizes.LARGE, weight: "bold", slide-title(self))
+          let st = self.store.at("subtitle", default: none)
+          if st != none {
+            linebreak()
+            text(size: .6em, weight: "regular", st)
+          }
+        }),
       ),
       block(
+        height: d.header + d.title,
         inset: (top: d.title-title-skip, bottom: d.title-skip),
         align(right + bottom, logos-row(self)),
       ),
@@ -260,16 +282,16 @@
   touying-slide(
     self: self,
     config: utils.merge-dicts(titleimage-frame-config(self), config),
-    pad(top: 2em, {
+    pad(top: 1em, {
       set text(fill: p.title-font)
       let t = info-val(self, "title")
       if t != none { text(size: fonts.sizes.huge, weight: "bold", t) }
       let st = info-val(self, "subtitle")
       if st != none {
         parbreak()
-        text(size: 1.6em, st)
+        text(size: 1.3em, st)
       }
-      v(1em)
+      v(0.5em)
       let a = info-val(self, "author")
       if a != none { text(weight: "bold", a) }
       let inst = info-val(self, "institution")
@@ -439,5 +461,12 @@
     ),
     ..args,
   )
+  show <fau-block-title>: it => block(
+    width: 100%,
+    fill: p.base-dark-color,
+    inset: 5pt,
+    text(fill: p.title-font, weight: "bold", size: fonts.sizes.large, it),
+  )
+  show <fau-block-body>: it => block(width: 100%, fill: p.base-color-d, inset: 5pt, it)
   body
 }
