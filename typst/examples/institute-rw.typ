@@ -1,4 +1,4 @@
-#import "../fau/lib.typ": fau-theme
+#import "../fau/lib.typ": *
 #import "@preview/touying:0.6.3": config-info
 
 #show: fau-theme.with(
@@ -9,13 +9,19 @@
     institution: [Rechts- und Wirtschaftswissenschaftliche Fakultät],
   ),
   institute: "RW",
+  total-foot: true,
 )
+
+#title-slide()
 
 = RW
 
-== Red furniture
+== Normal slide
 
-With `institute: "RW"` the accents use RW red (RGB 200,16,46) and the separation
-line uses dark red (RGB 151,27,47).
+With `institute: "RW"` the accents use the RW palette and the
+separation line uses its dark variant. Links are colored too:
+#link("https://www.fau.de")[fau.de].
 
-Links are colored too: #link("https://www.fau.de")[fau.de].
+#title-frame[
+  A `title` frame in the RW palette (white wordmark + RW KennungWhite).
+]

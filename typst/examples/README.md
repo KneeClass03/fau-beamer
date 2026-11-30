@@ -15,8 +15,10 @@ theme falls back to the system default font.)
   `#slide(title: ...)` call.
 - `palette.typ` — color palettes (base/dark + shades A–D, separation line, title
   font) of all six institutes (`colors.palette`).
-- `institute-rw.typ` — per-institute theming via `institute: "RW"` (furniture and
-  link colors switch to the RW palette).
+- `institute-*.typ` — per-institute theming via `institute: "<Inst>"` for all six
+  institutes (FAU, Med, Nat, Phil, RW, Tech): title slide with `<Inst>Title.jpg`
+  art, normal slide with the palette accents, and a `title-frame` with the
+  white wordmark + `<Inst>KennungWhite`.
 - `aspect-43.typ` — 4:3 geometry via `aspect-ratio: "4-3"`.
 - `scale.typ` — whole-canvas scaling via `scale: 1.2`.
 - `slides.typ` — slide variants: `title-slide()`, automatic section pages,
